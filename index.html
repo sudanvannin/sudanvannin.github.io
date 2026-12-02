@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2211%22 fill=%22white%22 stroke=%22%23e6261f%22 stroke-width=%226%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23e6261f%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-family=%22sans-serif%22 font-size=%2213%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22%3EFS%3C/text%3E%3C/svg%3E">
 <title>Felipe Sudan</title>
 <meta name="description" content="Felipe Sudan, engenheiro de dados em Belo Horizonte. Pipelines em Python, PySpark e SQL na AWS e no GCP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: portfólio de engenheiro de dados, sóbrio e preciso
-   IDEA mapa de metrô: a carreira é uma linha, cada emprego e projeto é uma estação, pipelines são linhas
-   PICTURE diagrama de metrô em largura total com 45°, linha azul (formação), vermelha (carreira), verde (projetos)
+   IDEA currículo editado como página: números, experiência, projetos com resultados
+   PICTURE os projetos em destaque, com o resultado de cada um em evidência
    COLOUR branco, preto, vermelho #e6261f, azul #0a5cff, verde #00a05a, âmbar #ffb400; noite #0e1116
    TYPE Figtree 800 + Figtree
-   LAYOUT laptop: título e números no topo, mapa em faixa larga abaixo; celular: título, mapa vertical, links */
+   LAYOUT laptop: título e números no topo, depois experiência e projetos; celular: tudo empilhado */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0b0c,#f2f3f5);--mute:light-dark(#4d5258,#a4abb4);--line:light-dark(#e3e5e8,#262b33);--soft:light-dark(#f4f5f7,#161a21);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--green:light-dark(#00a05a,#21c27a);--amber:#ffb400}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px}
-.logo i{width:30px;height:30px;border-radius:50%;border:5px solid var(--red);display:block}
+.logo i{width:32px;height:32px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.02em}
 nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
 nav ul a:hover{color:var(--ink)}
@@ -49,37 +49,20 @@ h3{font-weight:700;font-size:20px;line-height:1.2;margin:0}
 .stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
 .stat b{font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .stat span{color:var(--mute);font-size:15px}
-.mapband{padding-top:0}
-.fig{position:relative;height:340px;margin-top:8px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fig a{cursor:pointer}
-.fig a:hover circle{fill:var(--amber)}
-.fig a:focus-visible circle{stroke-width:9}
-svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,system-ui,sans-serif}
-.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:6px}
-.key span{display:flex;align-items:center;gap:8px}
-.key i{width:26px;height:6px;border-radius:3px;display:block}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:end;margin-bottom:32px}
 .head p{color:var(--mute);margin:0;font-size:17px}
 .alt{background:var(--soft)}
 .jobs{position:relative;display:grid;gap:0}
-.job{display:grid;grid-template-columns:220px 40px minmax(0,1fr);gap:0 20px;position:relative;padding-bottom:36px}
-.job:last-child{padding-bottom:0}
-.job .when{text-align:right;padding-top:2px}
-.job .when b{display:block;font-size:19px}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px;padding-block:28px;border-top:1px solid var(--line)}
+.job:first-child{border-top:2px solid var(--ink)}
+.job .when b{display:block;font-size:19px;color:var(--c)}
 .job .when span{color:var(--mute);font-size:15px;white-space:nowrap}
-.job .rail{position:relative;display:flex;justify-content:center}
-.job .rail::before{content:"";position:absolute;top:0;bottom:-36px;width:10px;background:var(--c);border-radius:0}
-.job:last-child .rail::before{bottom:0}
-.job .rail i{position:relative;width:30px;height:30px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-top:0}
-.alt .job .rail i{background:var(--soft)}
 .job h3 span{font-weight:500;color:var(--mute)}
 .job ul{margin:10px 0 0;padding-left:18px;max-width:72ch}
 .job li{margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
-.card .top{display:flex;align-items:center;gap:12px}
-.card .top i{flex:none;width:22px;height:22px;border-radius:50%;border:5px solid var(--c)}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .card p{margin:0;color:var(--mute);font-size:15.5px}
 .card .fact{font-weight:700;color:var(--ink);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
@@ -98,11 +81,12 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtre
 .lines{display:grid;gap:26px}
 .ln{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
 .ln h3{font-size:17px}
-.track{position:relative;display:flex;flex-wrap:wrap;gap:14px 0}
-.track span{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-right:26px;font-weight:600;font-size:15px;white-space:nowrap}
-.track span::before{content:"";width:20px;height:20px;border-radius:50%;border:5px solid var(--c);background:var(--soft);flex:none;position:relative;z-index:1}
-.track span::after{content:"";position:absolute;left:10px;right:-10px;top:7px;height:6px;background:var(--c);z-index:0}
-.track span:last-child::after{display:none}
+.track{display:flex;flex-wrap:wrap;gap:8px}
+.track span{padding:7px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.ln h3{color:var(--c)}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--c)}
+.score span{color:var(--mute);font-size:14px}
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
 .edu .card{background:var(--bg)}
 .cta{background:var(--red);color:#fff}
@@ -116,7 +100,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtre
 footer{font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:980px){.grid,.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.hero,.head,.cta .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:40px minmax(0,1fr);gap:0 14px}.job .when{grid-column:2;text-align:left;order:-1;margin-bottom:6px}.job .rail{grid-row:1/span 2;grid-column:1}.job .body{grid-column:2}.ln{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:820px){.hero,.head,.cta .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:8px}.ln{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media(max-width:640px){.grid,.more,.edu{grid-template-columns:minmax(0,1fr)}nav ul{gap:14px}nav ul li.hide{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 img{max-width:100%}
@@ -127,7 +111,7 @@ img{max-width:100%}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#topo"><i></i>Felipe Sudan</a>
+    <a class="logo" href="#topo"><i>FS</i>Felipe Sudan</a>
     <ul>
       <li><a href="#experiencia">Experiência</a></li>
       <li><a href="#projetos">Projetos</a></li>
@@ -157,13 +141,6 @@ img{max-width:100%}
   </div>
 </header>
 
-<section class="band mapband" aria-label="Mapa da trajetória">
-  <div class="wrap">
-    <div class="fig" id="map"><svg role="img" aria-label="Mapa de metrô com a trajetória de Felipe: formação, carreira e projetos"></svg></div>
-    <div class="key"><span><i style="background:var(--blue)"></i>Formação</span><span><i style="background:var(--red)"></i>Carreira</span><span><i style="background:var(--green)"></i>Projetos pessoais</span><span><i style="background:var(--amber)"></i>Próxima estação</span></div>
-  </div>
-</section>
-
 <section class="band alt" id="experiencia">
   <div class="wrap">
     <div class="head"><h2>Experiência</h2><p>De desenvolvedor mainframe a engenheiro de dados em nuvem, sempre perto de dados que precisam chegar certos e no horário.</p></div>
@@ -181,18 +158,18 @@ img{max-width:100%}
 
 <section class="band alt" id="stack">
   <div class="wrap">
-    <div class="head"><h2>Stack</h2><p>As ferramentas que uso no dia a dia, agrupadas por linha.</p></div>
+    <div class="head"><h2>Stack</h2><p>As ferramentas que uso no dia a dia, agrupadas por área.</p></div>
     <div class="lines" id="lines"></div>
     <div class="edu">
-      <div class="card" style="--c:var(--blue)"><div class="top"><i></i><h3>PUC Minas</h3></div><p class="fact">Bacharelado em Sistemas de Informação, 2021 a 2025</p><p>TCC sobre detecção de pneumonia em raio-X com redes convolucionais e transfer learning.</p></div>
-      <div class="card" style="--c:var(--amber)"><div class="top"><i></i><h3>Idiomas</h3></div><p class="fact">Português nativo, inglês avançado</p><p>Inglês em nível profissional para trabalho, documentação e reuniões técnicas.</p></div>
+      <div class="card" style="--c:var(--blue)"><div class="top"><h3>PUC Minas</h3></div><p class="fact">Bacharelado em Sistemas de Informação, 2021 a 2025</p><p>TCC sobre detecção de pneumonia em raio-X com redes convolucionais e transfer learning.</p></div>
+      <div class="card" style="--c:var(--amber)"><div class="top"><h3>Idiomas</h3></div><p class="fact">Português nativo, inglês avançado</p><p>Inglês em nível profissional para trabalho, documentação e reuniões técnicas.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band cta" id="contato">
   <div class="wrap">
-    <div><h2>Próxima estação?</h2><p>Estou aberto a conversar sobre engenharia de dados, plataformas na nuvem e projetos com dados de verdade.</p></div>
+    <div><h2>Vamos conversar?</h2><p>Estou aberto a conversar sobre engenharia de dados, plataformas na nuvem e projetos com dados de verdade.</p></div>
     <div>
       <a class="mail" href="mailto:felipe.sudan@hotmail.com">felipe.sudan@hotmail.com</a>
       <div class="btns">
@@ -211,53 +188,7 @@ img{max-width:100%}
 {
 const gh='https://github.com/sudanvannin/';
 const C={blue:'var(--blue)',red:'var(--red)',green:'var(--green)',amber:'var(--amber)'};
-const stations=[
-  {n:'PUC Minas',y:'2021',c:'blue',h:'#stack'},
-  {n:'B2Card',y:'2022',c:'red',h:'#experiencia'},
-  {n:'Mundiale',y:'2024',c:'red',h:'#experiencia'},
-  {n:'Localiza&Co',y:'2025',c:'red',h:'#experiencia'},
-  {n:'TCC pneumonia',y:'2025',c:'green',h:'#p-cnn'},
-  {n:'Data Jobs',y:'2025',c:'green',h:'#p-jobs'},
-  {n:'Lakehouse',y:'2026',c:'green',h:'#p-lake'},
-  {n:'LoL Esports',y:'2026',c:'green',h:'#p-lol'},
-  {n:'Rinha 2026',y:'2026',c:'green',h:'#p-rinha'},
-  {n:'Cesta Certa',y:'2026',c:'green',h:'#p-cesta'},
-  {n:'Próxima',y:'você?',c:'amber',h:'#contato'}
-];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const box=document.getElementById('map'),svg=box.querySelector('svg');
-const draw=()=>{
-  const W=box.clientWidth,wide=W>=860,want=wide?'340px':'540px';
-  if(box.style.height!==want){box.style.height=want}
-  const H=box.clientHeight,n=stations.length;let pts=[];
-  if(wide){
-    const mx=46,y1=Math.round(H*.30),y2=Math.round(H*.70),d=y2-y1,sp=(W-2*mx-d)/(n-1),split=4;
-    const bx=mx+(split+.5)*sp;
-    pts=stations.map((s,i)=>i<=split?[mx+i*sp,y1]:[bx+d+(i-split-.5)*sp,y2]);
-    let path='';
-    for(let i=1;i<n;i++){
-      const [ax,ay]=pts[i-1],[bx2,by]=pts[i];
-      const dd=ay===by?`M${ax} ${ay}H${bx2}`:`M${ax} ${ay}H${bx}L${bx+d} ${by}H${bx2}`;
-      path+=`<path d="${dd}" stroke="${C[stations[i].c]}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-    const lab=stations.map((s,i)=>{
-      const [x,y]=pts[i],up=i<=split,far=i%2===1,off=far?62:26;
-      const ty=up?y-off-16:y+off+18;
-      const tick=far?`<line x1="${x}" x2="${x}" y1="${up?y-16:y+16}" y2="${up?y-off+10:y+off-2}" stroke="var(--mute)" stroke-width="1.5"/>`:'';
-      const r=s.c==='amber'?15:11;
-      return `<a href="${s.h}" aria-label="${esc(s.n)} ${esc(s.y)}">${tick}<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${s.c==='amber'?'var(--ink)':C[s.c]}" stroke-width="6"/>${s.c==='amber'?`<circle cx="${x}" cy="${y}" r="5" fill="var(--amber)"/>`:''}<text x="${x}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(s.n)}</text><text x="${x}" y="${ty+17}" text-anchor="middle" font-size="13" fill="var(--mute)">${esc(s.y)}</text></a>`;
-    }).join('');
-    svg.innerHTML=path+lab;
-  }else{
-    const x=24,top=20,sp=(H-40)/(n-1);
-    pts=stations.map((s,i)=>[x,top+i*sp]);
-    let path='';
-    for(let i=1;i<n;i++)path+=`<path d="M${x} ${pts[i-1][1]}V${pts[i][1]}" stroke="${C[stations[i].c]}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-    const lab=stations.map((s,i)=>{const y=pts[i][1];const r=s.c==='amber'?13:10;return `<a href="${s.h}" aria-label="${esc(s.n)} ${esc(s.y)}"><circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${s.c==='amber'?'var(--ink)':C[s.c]}" stroke-width="5"/><text x="${x+26}" y="${y+5}" font-size="16" font-weight="700" fill="var(--ink)">${esc(s.n)} <tspan font-weight="400" font-size="14" fill="var(--mute)">${esc(s.y)}</tspan></text></a>`}).join('');
-    svg.innerHTML=path+lab;
-  }
-};
-const ro=new ResizeObserver(draw);ro.observe(box);
 
 const jobs=[
   {co:'Localiza&Co',role:'Engenheiro de Dados, Cloud Platform',when:'jan 2025 a hoje',y:'Atual',c:'red',b:['Construo e opero pipelines ETL/ELT que processam vários terabytes por dia com Python e PySpark na AWS e no GCP, incluindo cargas no Amazon EMR e no AWS Glue.','Automatizo transformações com dbt no GCP e entrego datasets prontos para análise aos times consumidores.','Desenvolvo pipelines orientados a eventos com Apache Kafka e Amazon Kinesis para processamento quase em tempo real.','Melhoro a visibilidade dos pipelines com CloudWatch e Datadog, gerencio infraestrutura com Terraform e contribuo com APIs de dados.']},
@@ -265,18 +196,18 @@ const jobs=[
   {co:'B2Card',role:'Desenvolvedor de Software',when:'jul 2022 a jun 2023',y:'1 ano',c:'red',b:['Desenvolvi e testei software mainframe e corrigi defeitos nos módulos CMS e FAS do VisionPlus usando COBOL, CICS e JCL.']},
   {co:'PUC Minas',role:'Bacharelado em Sistemas de Informação',when:'ago 2021 a ago 2025',y:'Formação',c:'blue',b:['TCC com CNNs e transfer learning para detectar pneumonia em radiografias de tórax.']}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job" style="--c:${C[j.c]}"><div class="when"><b>${esc(j.y)}</b><span>${esc(j.when)}</span></div><div class="rail"><i></i></div><div class="body"><h3>${esc(j.co)} <span>${esc(j.role)}</span></h3><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job" style="--c:${C[j.c]}"><div class="when"><b>${esc(j.y)}</b><span>${esc(j.when)}</span></div><div class="body"><h3>${esc(j.co)} <span>${esc(j.role)}</span></h3><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
 
 const projects=[
   {id:'p-cesta',n:'Cesta Certa',c:'green',live:'https://sudanvannin.github.io/cesta-certa/',repo:'cesta-certa',d:'Cardápio da semana e lista de compras com os preços de hoje do seu mercado. Grátis e sem cadastro.',f:'Preços coletados todo dia em 5 redes: Super Nosso, Apoio Mineiro, Atacadão, Prezunic e Hortifruti.',t:['Coleta diária','Web scraping','Site estático','GitHub Pages']},
   {id:'p-lol',n:'LoL Esports Data',c:'green',live:'https://lol-esports-data.onrender.com/',repo:'lol-esports-data',d:'Lakehouse serverless de partidas competitivas de League of Legends, feito para ser uma alternativa mais rápida ao gol.gg.',f:'Custo zero: cron no GitHub Actions, dados no MotherDuck, queries em milissegundos.',t:['DuckDB','MotherDuck','GitHub Actions','FastAPI','Render']},
   {id:'p-lake',n:'Mobility Data Platform',c:'blue',repo:'datalakehouse',d:'Plataforma lakehouse de mobilidade com dados de táxi de Nova York, clima e trânsito, em camadas RAW, BRONZE, SILVER e GOLD no S3.',f:'Infra em Terraform, Spark no EMR, orquestração no Airflow e consulta no Athena.',t:['Terraform','Spark','EMR','Airflow','Athena','Great Expectations']},
-  {id:'p-rinha',n:'Rinha de Backend 2026',c:'red',repo:'rinha-2026-python',d:'API de score de fraude em Python para a Rinha de Backend, otimizada para o p99 com duas instâncias atrás de um nginx.',f:'Servidor HTTP próprio em asyncio, orjson e busca vetorial HNSW com usearch.',t:['Python','asyncio','HNSW','nginx','Docker']},
+  {id:'p-rinha',n:'Rinha de Backend 2026',c:'red',repo:'rinha-2026-python',proof:'https://github.com/zanfranceschi/rinha-de-backend-2026/issues/2883',s:['3.951 pontos','na melhor rodada oficial'],d:'API de detecção de fraude por busca vetorial, rodando com 1 CPU e 330 MB no total, divididos entre duas instâncias Python e um nginx.',f:'100% de acerto em 54.038 transações, sem falso positivo, falso negativo ou erro HTTP, com p99 de 112 ms.',t:['Python','asyncio','NumPy','SciPy','orjson','nginx','Docker']},
   {id:'p-jobs',n:'Data Jobs Pipeline',c:'amber',repo:'data-jobs-pipeline',d:'Pipeline de ponta a ponta que coleta vagas de engenharia de dados no Indeed, Gupy e LinkedIn e as transforma em tendências.',f:'Modelagem dbt em staging, intermediate e marts. Também tem uma versão na AWS free tier.',t:['Airflow','PostgreSQL','dbt','Streamlit','Docker']},
-  {id:'p-cnn',n:'Pneumonia em raio-X (TCC)',c:'blue',repo:'cnn-pneumonia-detection',d:'Comparação entre ResNet50 e EfficientNetB0 com transfer learning em 5.856 radiografias pediátricas.',f:'ResNet50 com fine-tuning: AUC-ROC 0,86, sensibilidade 81,5% e F1 83,7%.',t:['TensorFlow','ResNet50','Transfer learning','Jupyter']}
+  {id:'p-cnn',n:'Pneumonia em raio-X (TCC)',c:'blue',repo:'cnn-pneumonia-detection',s:['AUC 0,86','com ResNet50 e fine-tuning'],d:'Comparação entre ResNet50 e EfficientNetB0 com transfer learning em 5.856 radiografias pediátricas.',f:'ResNet50 com fine-tuning: AUC-ROC 0,86, sensibilidade 81,5% e F1 83,7%.',t:['TensorFlow','ResNet50','Transfer learning','Jupyter']}
 ];
 const link=(h,t)=>`<a href="${h}">${t}</a>`;
-document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card" id="${p.id}" style="--c:${C[p.c]}"><div class="top"><i></i><h3>${esc(p.n)}</h3></div>${p.live?'<span class="live">No ar</span>':''}<p>${esc(p.d)}</p><p class="fact">${esc(p.f)}</p><div class="chips">${p.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links">${p.live?link(p.live,'Abrir site'):''}${link(gh+p.repo,'Código')}</div></article>`).join('');
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card" id="${p.id}" style="--c:${C[p.c]}"><div class="top"><h3>${esc(p.n)}</h3>${p.live?'<span class="live">No ar</span>':''}</div>${p.s?`<div class="score"><b>${esc(p.s[0])}</b><span>${esc(p.s[1])}</span></div>`:''}<p>${esc(p.d)}</p><p class="fact">${esc(p.f)}</p><div class="chips">${p.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="links">${p.live?link(p.live,'Abrir site'):''}${link(gh+p.repo,'Código')}${p.proof?link(p.proof,'Resultado oficial'):''}</div></article>`).join('');
 
 const more=[
   ['Medallion Architecture','medallion-architecture','Python','Bronze, silver e gold com dimensões, fatos e features de ML em Parquet'],
