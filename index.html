@@ -229,7 +229,7 @@ table.t{width:100%;border-collapse:collapse}
 .links a:hover{color:var(--acc2);border-color:var(--teal)}
 .live{display:inline-flex;align-items:center;gap:6px;font:500 12.5px "IBM Plex Mono",monospace;color:var(--teal);white-space:nowrap}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);animation:ping 2s infinite}
-.more{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1.5px solid var(--line2)}
+.more{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1.5px solid var(--line2)}
 .more a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s var(--ease)}
 .more a b{font-weight:600;transition:color .2s}
 .more a em{font-style:normal;color:var(--mute);font-size:14px;grid-column:1/-1}
@@ -255,7 +255,7 @@ table.t{width:100%;border-collapse:collapse}
 footer{font-size:14px;color:var(--mute);background:rgba(7,9,13,.92);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-@media(max-width:1080px){.dag{grid-template-columns:repeat(3,minmax(0,1fr))}.node:nth-child(3)::after,.node:nth-child(3)::before,.node:nth-child(3) .pk{display:none}.schema{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1080px){.dag{grid-template-columns:repeat(3,minmax(0,1fr))}.node:nth-child(3)::after,.node:nth-child(3)::before,.node:nth-child(3) .pk{display:none}.schema{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.cat>.card:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:860px){
   .hero-grid,.head,.cta .wrap{grid-template-columns:minmax(0,1fr)}
   .more{grid-template-columns:minmax(0,1fr)}
@@ -466,18 +466,19 @@ $('#jobs').innerHTML = jobs.map(j => `<tr class="rv"><td class="when"><b>${esc(j
 const projects = [
   {n: 'Data Lake Corporativo na AWS', repo: 'aws-corporate-datalake', d: 'Data lake medalhão na AWS (raw, silver e gold) com AdventureWorks e câmbio PTAX do Banco Central, todo em Terraform, testável localmente e pensado para custar centavos.', fl: ['AdventureWorks + PTAX', 'Step Functions + Lambda', 'Glue Spark', 'dbt + Athena', 'Superset'], t: ['AWS', 'Terraform', 'PySpark', 'dbt', 'Athena', 'GitHub Actions']},
   {n: 'Data Copilot', repo: 'data-copilot', m: ['4,57 mi', 'reviews únicos reconciliados'], d: 'Copiloto local de dados sobre reviews da Amazon (Video Games): ingestão gzip em streaming para Parquet e camada analítica em DuckDB validada, base para Text-to-SQL seguro.', fl: ['Amazon Reviews 2023', 'gzip em streaming', 'Parquet', 'DuckDB', 'métricas semânticas'], t: ['Python', 'DuckDB', 'Polars', 'PyArrow', 'Pydantic']},
+  {n: 'δ delta: DE Interview Lab', repo: 'delta-de-interview-lab', m: ['121', 'exercícios com correção automática'], d: 'App local de preparação para entrevistas de Data Engineering: SQL, Python, Spark, ETL, modelagem e system design, com correção automática, guias de estudo e plano diário de 4 semanas.', fl: ['dados mockados', 'DuckDB', 'Spark 4 + Delta', 'correção automática', 'plano diário'], t: ['Python', 'FastAPI', 'DuckDB', 'PySpark', 'Delta Lake']},
   {n: 'LoL Esports Data', repo: 'lol-esports-data', live: 'https://lol-esports-data.onrender.com/', d: 'Lakehouse serverless de partidas competitivas de League of Legends, feito para ser uma alternativa mais rápida ao gol.gg, com custo zero.', fl: ['APIs do LoL', 'GitHub Actions', 'DuckDB', 'MotherDuck', 'FastAPI'], t: ['DuckDB', 'MotherDuck', 'GitHub Actions', 'FastAPI', 'Render']},
   {n: 'Mobility Data Platform', repo: 'datalakehouse', d: 'Lakehouse de mobilidade com dados de táxi de Nova York, clima e trânsito, em camadas RAW, BRONZE, SILVER e GOLD no S3.', fl: ['NYC Taxi', 'S3 raw', 'Spark no EMR', 'gold', 'Athena'], t: ['Terraform', 'Spark', 'EMR', 'Airflow', 'Athena', 'Great Expectations']},
   {n: 'Rinha de Backend 2026', repo: 'rinha-2026-python', proof: 'https://github.com/zanfranceschi/rinha-de-backend-2026/issues/2883', m: ['3.951 pts', 'melhor rodada oficial'], d: 'API de detecção de fraude por busca vetorial com 1 CPU e 330 MB. 100% de acerto em 54.038 transações e p99 de 112 ms.', fl: ['transação', 'nginx', '2 APIs Python', 'busca vetorial', 'score'], t: ['Python', 'asyncio', 'NumPy', 'SciPy', 'orjson', 'nginx']},
   {n: 'Cesta Certa', repo: 'cesta-certa', live: 'https://sudanvannin.github.io/cesta-certa/', d: 'Cardápio da semana e lista de compras com os preços de hoje do seu mercado, coletados todo dia em 5 redes de BH e do Rio.', fl: ['5 mercados', 'coleta diária', 'preços do dia', 'cardápio e lista'], t: ['Web scraping', 'Pipeline diário', 'GitHub Pages']},
   {n: 'Data Jobs Pipeline', repo: 'data-jobs-pipeline', d: 'Coleta vagas de engenharia de dados no Indeed, Gupy e LinkedIn e modela tendências com dbt em staging, intermediate e marts.', fl: ['Indeed, Gupy, LinkedIn', 'PostgreSQL', 'dbt', 'Streamlit'], t: ['Airflow', 'PostgreSQL', 'dbt', 'Streamlit', 'Docker']},
-  {n: 'Pneumonia em raio-X (TCC)', repo: 'cnn-pneumonia-detection', m: ['AUC 0,86', 'ResNet50 com fine-tuning'], d: 'Comparação entre ResNet50 e EfficientNetB0 com transfer learning em radiografias pediátricas. Sensibilidade de 81,5% e F1 de 83,7%.', fl: ['5.856 raios-X', 'ResNet50', 'fine-tuning', 'avaliação'], t: ['TensorFlow', 'Transfer learning', 'Jupyter']},
-  {n: 'Medallion Architecture', repo: 'medallion-architecture', d: 'Pipeline bronze, silver e gold com relatórios de qualidade, modelo dimensional (usuários, produtos, geografia e tempo) e features de ML em Parquet.', fl: ['CSV e JSON', 'bronze', 'silver validado', 'gold dimensional', 'features de ML'], t: ['Python', 'pandas', 'Parquet', 'Modelagem dimensional']}
+  {n: 'Pneumonia em raio-X (TCC)', repo: 'cnn-pneumonia-detection', m: ['AUC 0,86', 'ResNet50 com fine-tuning'], d: 'Comparação entre ResNet50 e EfficientNetB0 com transfer learning em radiografias pediátricas. Sensibilidade de 81,5% e F1 de 83,7%.', fl: ['5.856 raios-X', 'ResNet50', 'fine-tuning', 'avaliação'], t: ['TensorFlow', 'Transfer learning', 'Jupyter']}
 ];
 const link = (h, t) => `<a href="${esc(h)}">${esc(t)}</a>`;
 $('#cards').innerHTML = projects.map(p => `<article class="card tilt rv"><div class="top"><h3>${esc(p.n)}</h3>${p.live ? '<span class="live">no ar</span>' : ''}</div><div class="id">${esc('sudanvannin/' + p.repo)}</div>${p.m ? `<div class="metric"><b data-count>${esc(p.m[0])}</b><span>${esc(p.m[1])}</span></div>` : ''}<p>${esc(p.d)}</p><div class="lineage">${p.fl.map(x => `<span>${esc(x)}</span>`).join('<i aria-hidden="true"></i>')}</div><div class="tags">${p.t.map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="links">${p.live ? link(p.live, 'Abrir site') : ''}${link(gh + p.repo, 'Código')}${p.proof ? link(p.proof, 'Resultado oficial') : ''}</div></article>`).join('');
 
 const more = [
+  ['Medallion Architecture', 'medallion-architecture', 'Python', 'Bronze, silver e gold com qualidade, modelo dimensional e features de ML em Parquet'],
   ['WhatsApp Task Manager', 'wpp-task-manager', 'Python', 'Tarefas e lembretes no WhatsApp com FastAPI, Twilio e Gemini'],
   ['Todos os repositórios', 'https://github.com/sudanvannin?tab=repositories', 'GitHub', 'O resto do código, no meu perfil do GitHub']
 ];
